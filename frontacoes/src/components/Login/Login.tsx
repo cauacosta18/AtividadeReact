@@ -26,10 +26,7 @@ const Login = () => {
 
     return (
         <>
-            <div className="login-container">
-                <div className="image-container">
-''                <img src="https://github.com/qmclouca.png" alt="GitHub Avatar"/>
-                </div>                
+            <div className="login-container">                              
                 <div className="spacer">
                     <h3>Mercado Fácil</h3>
                 </div>
