@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import type { LoginData } from '../../interfaces/LoginData';
+import { LoginAPI } from '../../services/MercadoFacilAPI';
 const Login = () => {
     const [loginData, setLoginData] = useState<LoginData>({
         email: '',
@@ -14,11 +15,18 @@ const Login = () => {
         });
     }
 
-    const handleSubmit = (event: React.MouseEventHandler<HTMLButtonElement> | any) => {
+    const handleSubmit = async (event: React.MouseEventHandler<HTMLButtonElement> | any) => {
         event.preventDefault();
         try{
-            console.log("Chama api");
-            // Aqui você pode chamar sua API de login
+            const response = await LoginAPI(loginData);
+            if(response.data && response.status === 200){
+                //alert("Login realizado com sucesso!");
+                sessionStorage.setItem('token', response.data.token);
+                //const testeRecuperaDado = sessionStorage.getItem('token');
+                //console.log("Token armazenado no sessionStorage: ", testeRecuperaDado);
+            } else {
+                alert("Falha no login. Verifique suas credenciais.");
+            }
         } catch(e: Error | any){
             console.error("Login error: ", e.message);
         }
