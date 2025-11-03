@@ -1,5 +1,6 @@
 import axios from 'axios';
 import type { LoginData } from '../interfaces/LoginData';
+import type { CadastroData } from '../interfaces/Cadastrodata';
 
 const apiClient = axios.create({
     baseURL: 'https://pqg3p1fp-7029.brs.devtunnels.ms/',
@@ -7,6 +8,10 @@ const apiClient = axios.create({
         'Content-Type': 'application/json'
     }
 })
+
+export const CadastroAPI = (cadastroData: CadastroData) => {
+    return apiClient.post('/api/', cadastroData)
+}
 
 export const LoginAPI = (loginData: LoginData) => {
     return apiClient.post('/api/Login/login', loginData)

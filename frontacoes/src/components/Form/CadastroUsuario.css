@@ -1,0 +1,35 @@
+.form {
+    border: 1px solid white;
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.404);
+    padding: 20px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    width: 80vw;
+    gap: 20px;
+}
+.form div{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: top;
+    justify-content: center;
+    gap: 20px;
+}
+.form section {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border-radius: 4px;
+    border: 1px solid white;
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.404);
+    gap: 10px;
+}
+.form section div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.form input {
+    padding: 5px;
+    width: 70%;
+}

@@ -5,7 +5,6 @@ const Home = () => {
         <>
             <div className='background'>
                 <NavBar/>
-                
             </div>
         </>
     );
