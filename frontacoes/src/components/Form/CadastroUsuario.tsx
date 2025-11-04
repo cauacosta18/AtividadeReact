@@ -1,4 +1,4 @@
-import { CadastroAPI } from "../../services/MercadoFacilAPI";
+import { CadastroAPI} from "../../services/MercadoFacilAPI";
 import {useState} from 'react';
 import './CadastroUsuario.css'
 import type { CadastroData } from "../../interfaces/Cadastrodata";
@@ -35,11 +35,13 @@ const CadastroUsuario = () => {
     const handleSubmit = async (event: React.MouseEventHandler<HTMLButtonElement> | any) => {
             event.preventDefault();
             try{
+                console.log("Json: ",cadastroData);
                 const response = await CadastroAPI(cadastroData);
+                
                 if(response.data && response.status === 200){
                     
                     sessionStorage.setItem('token', response.data.token);
-                
+    
                 } else {
                     alert("Falha no cadastro. Verifique suas credenciais.");
                 }
@@ -51,7 +53,6 @@ const CadastroUsuario = () => {
     return (
         <>
             <section className="form">
-
                 <div>
                     <section>
                         <h2>Dados Pessoais</h2>
